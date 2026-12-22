@@ -1,0 +1,47 @@
+name: Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci || npm install
+      - name: Sync Capacitor
+        run: npx cap sync android
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14'
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          gradle wrapper --gradle-version 8.14
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk YeetTunes.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YeetTunes.apk
+          path: YeetTunes.apk
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: YeetTunes v1.0.0
+          files: YeetTunes.apk
+          fail_on_unmatched_files: true
