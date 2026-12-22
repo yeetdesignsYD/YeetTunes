@@ -1,0 +1,19 @@
+{
+	"appId": "cc.yeetdesigns.yeettunes",
+	"appName": "YeetTunes",
+	"webDir": "www",
+	"server": {
+		"url": "https://music.yeetdesigns.cc",
+		"cleartext": false
+	},
+	"android": {
+		"allowMixedContent": false
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 800,
+			"backgroundColor": "#0a0a0f",
+			"showSpinner": false
+		}
+	}
+}
